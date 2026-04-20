@@ -20,9 +20,9 @@ class BaseSiteHandler(ABC):
     name: str = ""
 
     @abstractmethod
-    async def execute(self, page: "Page", parsed: ParsedCommand) -> "AutomationResult":
+    async def execute(self, page: Page, parsed: ParsedCommand) -> AutomationResult:
         """Drive the browser for ``parsed`` and return a structured result."""
 
     @abstractmethod
-    def dry_run(self, parsed: ParsedCommand) -> "AutomationResult":
+    def dry_run(self, parsed: ParsedCommand) -> AutomationResult:
         """Return a deterministic preview result without launching a browser."""
