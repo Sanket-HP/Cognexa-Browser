@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# SQLite
+*.db
+*.sqlite
+*.sqlite3
+cognexa.db
+
+# Environment
+.env
+.env.local
+
+# Uploads / media
+backend/uploads/
+uploads/
+
+# Playwright
+/playwright-report/
+/test-results/
+.playwright/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# OS
+Thumbs.db

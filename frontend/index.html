@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cognexa Browser — AI Automated Browsing</title>
+    <meta
+      name="description"
+      content="Cognexa Browser is an AI-powered automated browser that turns natural-language commands into real browsing tasks."
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/app.css" />
+  </head>
+  <body class="bg-slate-950 text-slate-100 font-[Inter]">
+    <div class="min-h-screen flex flex-col">
+      <!-- Top bar -->
+      <header
+        class="border-b border-slate-800/80 bg-slate-950/70 backdrop-blur sticky top-0 z-30"
+      >
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-lg bg-gradient-to-br from-indigo-500 to-fuchsia-500 grid place-items-center font-bold"
+            >
+              C
+            </div>
+            <div>
+              <h1 class="text-lg font-semibold leading-tight">
+                Cognexa Browser
+              </h1>
+              <p class="text-xs text-slate-400 -mt-0.5">
+                AI-automated browsing MVP
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span
+              id="healthBadge"
+              class="inline-flex items-center gap-1 rounded-full bg-slate-800 px-2 py-1"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+              checking…
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <main
+        class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-3 gap-6"
+      >
+        <!-- Chat column -->
+        <section class="lg:col-span-2 flex flex-col gap-4">
+          <div
+            class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-6"
+          >
+            <h2 class="text-sm font-semibold text-slate-300 mb-3">
+              Command assistant
+            </h2>
+            <div
+              id="chat"
+              class="space-y-3 max-h-[50vh] overflow-y-auto pr-1"
+            ></div>
+
+            <form id="commandForm" class="mt-4 flex items-end gap-2">
+              <textarea
+                id="commandInput"
+                rows="2"
+                placeholder="e.g. find cheapest laptop under 50000 on amazon"
+                class="flex-1 resize-none rounded-xl bg-slate-950/80 border border-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/40 outline-none px-3 py-2 text-sm placeholder:text-slate-500"
+              ></textarea>
+              <button
+                id="runBtn"
+                type="submit"
+                class="shrink-0 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-semibold px-4 py-2 shadow-lg shadow-indigo-500/20 disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                Run
+              </button>
+            </form>
+
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button
+                data-example="find cheapest laptop under 50000"
+                class="example-chip text-xs rounded-full bg-slate-800/80 hover:bg-slate-700 px-3 py-1 text-slate-200"
+              >
+                find cheapest laptop under 50000
+              </button>
+              <button
+                data-example="search data science internships on LinkedIn"
+                class="example-chip text-xs rounded-full bg-slate-800/80 hover:bg-slate-700 px-3 py-1 text-slate-200"
+              >
+                search data science internships on LinkedIn
+              </button>
+              <button
+                data-example="open Amazon and search headphones"
+                class="example-chip text-xs rounded-full bg-slate-800/80 hover:bg-slate-700 px-3 py-1 text-slate-200"
+              >
+                open Amazon and search headphones
+              </button>
+              <button
+                data-example="google best python web frameworks"
+                class="example-chip text-xs rounded-full bg-slate-800/80 hover:bg-slate-700 px-3 py-1 text-slate-200"
+              >
+                google best python web frameworks
+              </button>
+            </div>
+          </div>
+
+          <!-- Execution log panel -->
+          <div
+            class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-6"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-semibold text-slate-300">
+                Execution log
+              </h2>
+              <button
+                id="refreshLogs"
+                class="text-xs text-slate-400 hover:text-slate-200"
+              >
+                Refresh
+              </button>
+            </div>
+            <div id="logs" class="space-y-2 text-sm"></div>
+          </div>
+        </section>
+
+        <!-- Profile column -->
+        <aside class="flex flex-col gap-4">
+          <div
+            class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-6"
+          >
+            <h2 class="text-sm font-semibold text-slate-300 mb-3">
+              Your profile
+            </h2>
+            <p class="text-xs text-slate-400 mb-4">
+              Save details so Cognexa can auto-fill forms later.
+            </p>
+            <form id="profileForm" class="space-y-3 text-sm">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Name</label>
+                <input
+                  id="profileName"
+                  required
+                  class="w-full rounded-lg bg-slate-950/80 border border-slate-800 focus:border-indigo-500 outline-none px-3 py-2"
+                />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Email</label>
+                <input
+                  id="profileEmail"
+                  required
+                  type="email"
+                  class="w-full rounded-lg bg-slate-950/80 border border-slate-800 focus:border-indigo-500 outline-none px-3 py-2"
+                />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Phone</label>
+                <input
+                  id="profilePhone"
+                  class="w-full rounded-lg bg-slate-950/80 border border-slate-800 focus:border-indigo-500 outline-none px-3 py-2"
+                />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1"
+                  >Resume (PDF, optional)</label
+                >
+                <input
+                  id="profileResume"
+                  type="file"
+                  accept=".pdf,.doc,.docx"
+                  class="w-full text-xs file:mr-3 file:rounded-md file:border-0 file:bg-indigo-500 file:text-white file:px-3 file:py-1.5 file:text-xs file:font-semibold"
+                />
+              </div>
+              <button
+                type="submit"
+                class="w-full rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-semibold py-2"
+              >
+                Save profile
+              </button>
+              <p id="profileStatus" class="text-xs text-slate-400"></p>
+            </form>
+          </div>
+
+          <div
+            class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-6 text-xs text-slate-400 space-y-2"
+          >
+            <h3 class="text-sm font-semibold text-slate-300">How it works</h3>
+            <ol class="list-decimal pl-4 space-y-1">
+              <li>Type a natural-language command.</li>
+              <li>The parser maps it to a site + query.</li>
+              <li>
+                Playwright drives Amazon, LinkedIn, or Google and returns
+                results.
+              </li>
+              <li>
+                Every run is saved to SQLite and shown in the execution log.
+              </li>
+            </ol>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="text-center text-xs text-slate-500 py-4 border-t border-slate-800/80">
+        Cognexa Browser MVP — FastAPI + Playwright + Tailwind
+      </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
