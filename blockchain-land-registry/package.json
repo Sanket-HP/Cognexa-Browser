@@ -1,0 +1,16 @@
+{
+  "name": "blockchain-land-registry",
+  "version": "1.0.0",
+  "description": "Blockchain-based Land Registry System with Solidity, Flask, and IPFS",
+  "scripts": {
+    "compile": "npx hardhat compile",
+    "test": "npx hardhat test",
+    "node": "npx hardhat node",
+    "deploy": "npx hardhat run scripts/deploy.js --network localhost",
+    "deploy:hardhat": "npx hardhat run scripts/deploy.js --network hardhat"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.22.0"
+  }
+}
