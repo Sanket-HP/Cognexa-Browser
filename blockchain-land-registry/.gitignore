@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Hardhat
+cache/
+artifacts/
+typechain-types/
+
+# Deployment artifact (generated)
+deployment.json
+
+# Environment
+.env
+
+# Uploads
+backend/uploads/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
