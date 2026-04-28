@@ -26,6 +26,7 @@ cognexa.db
 # Uploads / media
 backend/uploads/
 uploads/
+datatrust-coin/storage/datasets/
 
 # Playwright
 /playwright-report/
