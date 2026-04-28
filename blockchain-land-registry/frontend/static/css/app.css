@@ -1,0 +1,41 @@
+/* Tab buttons */
+.tab-btn {
+  @apply px-6 py-3 text-sm font-medium text-gray-500 border-b-2 border-transparent
+         hover:text-indigo-600 hover:border-indigo-300 transition-colors cursor-pointer;
+}
+.tab-btn.active {
+  @apply text-indigo-700 border-indigo-700;
+}
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Land cards */
+.land-card {
+  @apply bg-white border border-gray-200 rounded-xl p-5 hover:shadow-lg transition-shadow;
+}
+
+/* Toast animations */
+.toast-enter {
+  animation: slideIn 0.3s ease-out;
+}
+.toast-exit {
+  animation: slideOut 0.3s ease-in forwards;
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes slideOut {
+  from { transform: translateX(0);    opacity: 1; }
+  to   { transform: translateX(100%); opacity: 0; }
+}

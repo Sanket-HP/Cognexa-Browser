@@ -24,7 +24,7 @@ class LinkedInHandler(BaseSiteHandler):
     name = "linkedin"
     HOME_URL = "https://www.linkedin.com/"
 
-    async def execute(self, page: "Page", parsed: ParsedCommand) -> AutomationResult:
+    async def execute(self, page: Page, parsed: ParsedCommand) -> AutomationResult:
         if parsed.action == "open" or not parsed.query:
             await page.goto(self.HOME_URL, wait_until="domcontentloaded")
             return AutomationResult(

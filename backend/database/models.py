@@ -30,7 +30,7 @@ class UserProfile(Base):
         nullable=False,
     )
 
-    logs: Mapped[list["ExecutionLog"]] = relationship(
+    logs: Mapped[list[ExecutionLog]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
 

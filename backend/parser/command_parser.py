@@ -18,7 +18,6 @@ import re
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-
 SUPPORTED_SITES: dict[str, tuple[str, ...]] = {
     "amazon": ("amazon", "amzn"),
     "linkedin": ("linkedin", "linked in"),

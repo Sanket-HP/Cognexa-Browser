@@ -23,7 +23,7 @@ class AmazonHandler(BaseSiteHandler):
 
     name = "amazon"
 
-    async def execute(self, page: "Page", parsed: ParsedCommand) -> AutomationResult:
+    async def execute(self, page: Page, parsed: ParsedCommand) -> AutomationResult:
         base = _amazon_base()
         if parsed.action == "open" or not parsed.query:
             await page.goto(base, wait_until="domcontentloaded")

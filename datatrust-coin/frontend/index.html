@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataTrust Coin (DTC) – Secure Dataset Marketplace</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body class="min-h-screen">
+
+<!-- ─── NAVBAR ──────────────────────────────────────────────────────── -->
+<nav class="sticky top-0 z-50 border-b border-slate-800 bg-slate-900/80 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+    <button data-nav="home" class="flex items-center gap-2 text-xl font-bold text-white">
+      <svg class="h-7 w-7 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+      </svg>
+      DataTrust Coin
+    </button>
+
+    <div class="flex items-center gap-4 text-sm">
+      <button data-nav="marketplace" class="text-slate-300 hover:text-white transition">Marketplace</button>
+
+      <!-- Logged-out -->
+      <button data-nav="login"    class="nav-auth text-slate-300 hover:text-white transition">Login</button>
+      <button data-nav="register" class="nav-auth px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition">Sign Up</button>
+
+      <!-- Logged-in -->
+      <button data-nav="dashboard" class="nav-user text-slate-300 hover:text-white transition" style="display:none">Dashboard</button>
+      <button data-nav="upload"    class="nav-user text-slate-300 hover:text-white transition" style="display:none">Upload</button>
+      <span   class="nav-user text-indigo-400 font-medium" style="display:none" id="nav-username"></span>
+      <button id="btn-logout"      class="nav-user text-slate-400 hover:text-white transition" style="display:none">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HOME / HERO ────────────────────────────────────────────────── -->
+<section id="section-home" class="dtc-section">
+  <div class="max-w-7xl mx-auto px-6 py-24 text-center">
+    <div class="dtc-hero-gradient inline-block px-4 py-1 rounded-full text-sm font-semibold text-white mb-6">
+      Blockchain-Powered Data Marketplace
+    </div>
+    <h1 class="text-5xl md:text-6xl font-extrabold text-white leading-tight mb-6">
+      Monetize Your Data.<br/>
+      <span class="text-indigo-400">Earn DTC Tokens.</span>
+    </h1>
+    <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-10">
+      Upload anonymized datasets and earn DataTrust Coin tokens. Companies purchase aggregated
+      research datasets &mdash; your identity stays protected, your data creates value.
+    </p>
+    <div class="flex justify-center gap-4">
+      <button data-nav="register" class="px-8 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition shadow-lg shadow-indigo-600/25">
+        Get Started
+      </button>
+      <button data-nav="marketplace" class="px-8 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold transition border border-slate-700">
+        Browse Marketplace
+      </button>
+    </div>
+
+    <!-- Feature cards -->
+    <div class="grid md:grid-cols-3 gap-6 mt-20">
+      <div class="dtc-card text-left">
+        <div class="w-10 h-10 rounded-lg bg-indigo-600/20 flex items-center justify-center mb-4">
+          <svg class="h-5 w-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+          </svg>
+        </div>
+        <h3 class="text-white font-semibold text-lg mb-2">Upload &amp; Earn</h3>
+        <p class="text-slate-400 text-sm">Upload CSV, JSON, or manually enter data. Automatic anonymization removes PII before storage.</p>
+      </div>
+      <div class="dtc-card text-left">
+        <div class="w-10 h-10 rounded-lg bg-emerald-600/20 flex items-center justify-center mb-4">
+          <svg class="h-5 w-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <h3 class="text-white font-semibold text-lg mb-2">Privacy First</h3>
+        <p class="text-slate-400 text-sm">PII fields (name, email, phone, address) are automatically stripped. Only anonymized data is stored.</p>
+      </div>
+      <div class="dtc-card text-left">
+        <div class="w-10 h-10 rounded-lg bg-purple-600/20 flex items-center justify-center mb-4">
+          <svg class="h-5 w-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/>
+          </svg>
+        </div>
+        <h3 class="text-white font-semibold text-lg mb-2">Marketplace</h3>
+        <p class="text-slate-400 text-sm">Companies browse, preview, and purchase aggregated research datasets using DTC tokens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LOGIN ──────────────────────────────────────────────────────── -->
+<section id="section-login" class="dtc-section hidden">
+  <div class="max-w-md mx-auto px-6 py-20">
+    <div class="dtc-card">
+      <h2 class="text-2xl font-bold text-white mb-6 text-center">Log In</h2>
+      <input id="login-username" type="text" placeholder="Username"
+        class="w-full mb-4 px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <input id="login-password" type="password" placeholder="Password"
+        class="w-full mb-6 px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <button id="btn-login" class="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition">
+        Log In
+      </button>
+      <p class="text-sm text-slate-400 mt-4 text-center">
+        Don&rsquo;t have an account? <button data-nav="register" class="text-indigo-400 hover:underline">Sign up</button>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REGISTER ───────────────────────────────────────────────────── -->
+<section id="section-register" class="dtc-section hidden">
+  <div class="max-w-md mx-auto px-6 py-20">
+    <div class="dtc-card">
+      <h2 class="text-2xl font-bold text-white mb-6 text-center">Create Account</h2>
+      <input id="reg-fullname" type="text" placeholder="Full Name"
+        class="w-full mb-4 px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <input id="reg-username" type="text" placeholder="Username"
+        class="w-full mb-4 px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <input id="reg-email" type="email" placeholder="Email"
+        class="w-full mb-4 px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <input id="reg-password" type="password" placeholder="Password (min 6 chars)"
+        class="w-full mb-4 px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <label class="flex items-center gap-2 mb-6 text-sm text-slate-300">
+        <input id="reg-company" type="checkbox" class="accent-indigo-500" />
+        I am registering as a company
+      </label>
+      <button id="btn-register" class="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition">
+        Create Account
+      </button>
+      <p class="text-sm text-slate-400 mt-4 text-center">
+        Already have an account? <button data-nav="login" class="text-indigo-400 hover:underline">Log in</button>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DASHBOARD ──────────────────────────────────────────────────── -->
+<section id="section-dashboard" class="dtc-section hidden">
+  <div class="max-w-7xl mx-auto px-6 py-10">
+    <h2 class="text-3xl font-bold text-white mb-8">My Dashboard</h2>
+
+    <!-- Stats row -->
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+      <div class="dtc-card dtc-glow text-center">
+        <p class="text-sm text-slate-400 mb-1">Datasets Uploaded</p>
+        <p class="text-4xl font-bold text-white" id="stat-datasets">0</p>
+      </div>
+      <div class="dtc-card dtc-glow text-center">
+        <p class="text-sm text-slate-400 mb-1">Total Records</p>
+        <p class="text-4xl font-bold text-white" id="stat-records">0</p>
+      </div>
+      <div class="dtc-card dtc-glow text-center">
+        <p class="text-sm text-slate-400 mb-1">DTC Tokens Earned</p>
+        <p class="text-4xl font-bold text-indigo-400" id="stat-tokens">0.00</p>
+      </div>
+    </div>
+
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-xl font-semibold text-white">My Datasets</h3>
+      <button data-nav="upload" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition">
+        + Upload Dataset
+      </button>
+    </div>
+    <div id="my-datasets"></div>
+  </div>
+</section>
+
+<!-- ─── UPLOAD ─────────────────────────────────────────────────────── -->
+<section id="section-upload" class="dtc-section hidden">
+  <div class="max-w-3xl mx-auto px-6 py-10">
+    <h2 class="text-3xl font-bold text-white mb-8">Upload Dataset</h2>
+
+    <!-- Tab buttons -->
+    <div class="flex gap-2 mb-6">
+      <button data-tab="file" class="upload-tab-btn px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white transition">
+        CSV / JSON File
+      </button>
+      <button data-tab="manual" class="upload-tab-btn px-4 py-2 rounded-lg text-sm font-medium bg-slate-700 text-slate-300 transition">
+        Manual Input
+      </button>
+    </div>
+
+    <!-- File upload tab -->
+    <div id="upload-tab-file" class="upload-tab-content dtc-card">
+      <input id="upload-title" type="text" placeholder="Dataset Title"
+        class="w-full mb-4 px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <textarea id="upload-desc" rows="2" placeholder="Description (optional)"
+        class="w-full mb-4 px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+      <select id="upload-category"
+        class="w-full mb-4 px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <option value="general">General</option>
+        <option value="health">Health &amp; Wellness</option>
+        <option value="finance">Finance</option>
+        <option value="education">Education</option>
+        <option value="technology">Technology</option>
+        <option value="retail">Retail &amp; E-commerce</option>
+        <option value="demographics">Demographics</option>
+      </select>
+
+      <label class="block mb-2 text-sm text-slate-400">Choose CSV or JSON file</label>
+      <input id="upload-file" type="file" accept=".csv,.json"
+        class="w-full mb-6 text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-indigo-600 file:text-white file:font-medium hover:file:bg-indigo-500" />
+      <button id="btn-upload-file" class="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition">
+        Upload &amp; Process
+      </button>
+      <p class="text-xs text-slate-500 mt-3">
+        PII fields (name, email, phone, address, SSN) are automatically removed during processing.
+      </p>
+    </div>
+
+    <!-- Manual input tab -->
+    <div id="upload-tab-manual" class="upload-tab-content dtc-card hidden">
+      <input id="manual-title" type="text" placeholder="Dataset Title"
+        class="w-full mb-4 px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <textarea id="manual-desc" rows="2" placeholder="Description (optional)"
+        class="w-full mb-4 px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+      <select id="manual-category"
+        class="w-full mb-4 px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <option value="general">General</option>
+        <option value="health">Health &amp; Wellness</option>
+        <option value="finance">Finance</option>
+        <option value="education">Education</option>
+        <option value="technology">Technology</option>
+        <option value="retail">Retail &amp; E-commerce</option>
+        <option value="demographics">Demographics</option>
+      </select>
+
+      <label class="block mb-2 text-sm text-slate-400">Enter records as JSON array</label>
+      <textarea id="manual-records" rows="8" placeholder='[{"age": 30, "income": 50000, "occupation": "engineer"}, ...]'
+        class="w-full mb-6 px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+      <button id="btn-upload-manual" class="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition">
+        Submit &amp; Process
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARKETPLACE ────────────────────────────────────────────────── -->
+<section id="section-marketplace" class="dtc-section hidden">
+  <div class="max-w-7xl mx-auto px-6 py-10">
+    <h2 class="text-3xl font-bold text-white mb-2">Dataset Marketplace</h2>
+    <p class="text-slate-400 mb-8">Browse, preview, and purchase anonymized research datasets.</p>
+
+    <div id="mp-categories" class="flex flex-wrap gap-2 mb-8"></div>
+    <div id="mp-datasets" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- ─── PREVIEW MODAL ──────────────────────────────────────────────── -->
+<div id="preview-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+  <div class="dtc-card max-w-4xl w-full mx-4 max-h-[80vh] overflow-auto">
+    <div class="flex justify-between items-start mb-4">
+      <div>
+        <h3 class="text-xl font-bold text-white" id="preview-title"></h3>
+        <p class="text-sm text-slate-400" id="preview-count"></p>
+      </div>
+      <button onclick="closePreview()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+    </div>
+    <p class="text-sm text-slate-400 mb-3"><strong>Fields:</strong> <span id="preview-fields"></span></p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead id="preview-thead"></thead>
+        <tbody id="preview-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
